@@ -9,8 +9,6 @@ str(all_data)
 #Issue with the entry of Dona Ana County, fixing the entry
 all_data$Geography[167] <- "Dona Ana County, New Mexico"
 
-
-
 colSums(is.na(all_data)) 
 #152 NA responses in PctEmployed16_Over (employed over 16)
 #609 NA responses in PctPrivateCoverageAlone (private coverage alone)
@@ -24,14 +22,8 @@ summary(data)
 sum(duplicated(all_data)) #check no accidental perfect duplicated rows
 
 
-#Make it so that each data point is labeled based on its geographic name
-rownames(data) <- data$Geography
-data <- data[, -13] # remove the geographic name from the df
-
 #confirm that data point 167 is fixed from incorrect name entry
 data[167, ]
-
-
 
 
 #need to change binnedInc to be categorical
@@ -52,3 +44,5 @@ data$binnedInc <- factor(
 )
 
 View(data)
+
+write.csv(data, "cleaned_data.csv", row.names = FALSE)
